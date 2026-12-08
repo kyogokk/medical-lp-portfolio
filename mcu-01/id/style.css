@@ -1,4 +1,3 @@
-/* yolidoli 健診 LP 試作（日本語）— 色・書体はコーポレートサイト yolidoli.com に合わせる */
 
 :root {
   --green: #22ac35;
@@ -36,7 +35,6 @@ ul, ol { list-style: none; }
 .container { width: min(1120px, 100% - 96px); margin-inline: auto; }
 .container--narrow { width: min(820px, 100% - 96px); }
 
-/* ---------- ボタン ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -58,7 +56,6 @@ ul, ol { list-style: none; }
 .btn--white { background: var(--white); color: var(--green-deep); }
 .btn--white:hover { background: #eef7ef; }
 
-/* ---------- ヘッダー（Kagu Rig LP と同じ: 透明 → 地色付き） ---------- */
 .header {
   position: fixed;
   inset: 0 0 auto 0;
@@ -77,7 +74,6 @@ ul, ol { list-style: none; }
 .header__nav { display: flex; gap: 32px; margin-left: auto; font-size: 14px; font-weight: 500; }
 .header__nav a { position: relative; padding-bottom: 4px; opacity: .9; transition: opacity .3s; }
 .header__nav a:hover, .header__nav a:focus-visible { opacity: 1; }
-/* Kagu Rig LP と同じ: カーソルを乗せると下線が左から伸び、外すと右へ抜ける */
 .header__nav a::after {
   content: "";
   position: absolute;
@@ -105,14 +101,12 @@ ul, ol { list-style: none; }
 .header.is-solid .logo--light { opacity: 0; }
 .header.is-solid .logo--dark { opacity: 1; }
 
-/* ---------- ヒーロー（固定写真の上に本文が重なって上がる） ---------- */
 .hero {
   position: fixed;
   inset: 0;
   z-index: 0;
   overflow: hidden;
   background: #0f1a12;
-  /* ヘッダーの下と、上がってくる白い面の上に必ず余白を取り、その間で文字の塊を縦中央に置く */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -175,11 +169,9 @@ ul, ol { list-style: none; }
 .hero__credit { position: absolute; right: 24px; bottom: 18px; font-size: 11px; color: rgba(255, 255, 255, .7); transition: opacity .6s; }
 .hero-spacer { height: 100svh; }
 
-/* ---------- 本文 ---------- */
 .content { position: relative; z-index: 1; }
 .content > section, .footer { background: var(--white); }
 
-/* 最初に上がってくる面: 左上だけ丸める（コーポレートサイトのトップと同じ発想） */
 .section--first { border-top-left-radius: var(--radius-xl); margin-top: calc(var(--radius-xl) * -1); background: var(--white); }
 
 .section { padding: 128px 0; }
@@ -209,7 +201,6 @@ ul, ol { list-style: none; }
 .lead { margin: -32px 0 48px; color: var(--muted); }
 .small { margin-top: 28px; font-size: 13px; color: var(--muted); line-height: 1.9; }
 
-/* 丸だけの箇条書き */
 .dots { display: grid; gap: 14px; }
 .dots li { position: relative; padding-left: 26px; }
 .dots li::before {
@@ -224,7 +215,6 @@ ul, ol { list-style: none; }
 }
 .dots--small { gap: 10px; font-size: 14px; }
 
-/* ---------- ご不安（問い） ---------- */
 .questions { border-top: 1px solid var(--line); }
 .question {
   display: grid;
@@ -238,7 +228,6 @@ ul, ol { list-style: none; }
 .question p { color: var(--muted); }
 .questions__tail { margin-top: 48px; font-size: 17px; font-weight: 500; color: var(--ink); }
 
-/* ---------- わたしたちについて ---------- */
 .about { padding-bottom: 0; }
 .about__office { width: min(880px, 100%); margin: 0 auto 56px; border-radius: 16px; overflow: hidden; }
 .about__office img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
@@ -271,7 +260,6 @@ ul, ol { list-style: none; }
 .company__table dt { font-weight: 700; text-align: right; }
 .company__table dd { line-height: 1.9; }
 
-/* ---------- 医療機関 ---------- */
 .hospitals__list {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -287,7 +275,6 @@ ul, ol { list-style: none; }
 .hospitals__list a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
 .hospitals__list img { max-height: 54px; width: auto; }
 
-/* ---------- ご相談いただける内容 ---------- */
 .services__grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 96px; align-items: start; }
 .services__photo { border-radius: var(--radius-xl) 0 0 0; overflow: hidden; }
 .services__photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
@@ -297,13 +284,11 @@ ul, ol { list-style: none; }
 .rows dt { font-size: 19px; font-weight: 700; color: var(--ink); margin-bottom: 6px; }
 .rows dd { color: var(--muted); }
 
-/* ---------- 扱う分野 ---------- */
 .areas { border-top: 1px solid #d8ddd8; }
 .areas div { display: grid; grid-template-columns: 300px 1fr; gap: 40px; padding: 30px 0; border-bottom: 1px solid #d8ddd8; }
 .areas dt { font-size: 19px; font-weight: 700; color: var(--ink); }
 .areas dd { color: var(--muted); }
 
-/* ---------- 2カラム ---------- */
 .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 112px; }
 .two-col--wide-right { grid-template-columns: 1fr 1.15fr; }
 
@@ -311,13 +296,11 @@ ul, ol { list-style: none; }
 .cases li { padding-left: 24px; border-left: 2px solid var(--green); color: var(--muted); }
 .cases strong { display: block; color: var(--ink); font-size: 17px; margin-bottom: 4px; }
 
-/* ---------- サポート ---------- */
 .support { display: grid; grid-template-columns: repeat(3, 1fr); gap: 56px 48px; }
 .support span { display: block; font-family: var(--en); font-weight: 600; color: var(--green); letter-spacing: .08em; margin-bottom: 14px; }
 .support h3 { font-size: 18px; color: var(--ink); line-height: 1.6; margin-bottom: 8px; }
 .support p { color: var(--muted); font-size: 15px; }
 
-/* ---------- 流れ ---------- */
 .timeline { position: relative; display: grid; gap: 36px; padding-left: 36px; counter-reset: step; }
 .timeline::before { content: ""; position: absolute; left: 7px; top: 10px; bottom: 10px; width: 1px; background: var(--line); }
 .timeline li { position: relative; counter-increment: step; }
@@ -336,7 +319,6 @@ ul, ol { list-style: none; }
 .timeline h3::before { content: counter(step, decimal-leading-zero) "　"; font-family: var(--en); font-size: 14px; color: var(--green); }
 .timeline p { color: var(--muted); font-size: 15px; }
 
-/* ---------- 流れ（縦の時系列） ---------- */
 .steps { position: relative; max-width: 960px; }
 .steps::before { content: ""; position: absolute; left: 7px; top: 14px; bottom: 14px; width: 1px; background: #d3d9d3; }
 .steps li {
@@ -379,15 +361,12 @@ ul, ol { list-style: none; }
 .steps h3 { font-size: 19px; color: var(--ink); line-height: 1.6; }
 .steps p { color: var(--muted); font-size: 15px; line-height: 1.9; }
 
-/* ---------- あると助かる情報 ---------- */
 .prep { display: grid; grid-template-columns: 1fr 1.3fr; gap: 96px; align-items: start; }
 .prep .heading { margin-bottom: 0; }
 
-/* ---------- 注意事項 ---------- */
 .notice { background: var(--soft); border-radius: 16px; padding: 48px 56px; }
 .notice h2 { font-size: 18px; color: var(--ink); margin-bottom: 20px; }
 
-/* ---------- FAQ ---------- */
 .faq { border-top: 1px solid var(--line); }
 .faq details { border-bottom: 1px solid var(--line); }
 .faq summary {
@@ -418,7 +397,6 @@ ul, ol { list-style: none; }
 .faq__body { display: grid; gap: 14px; padding: 0 0 28px; color: var(--muted); }
 .faq__body .dots li::before { border-color: var(--green); }
 
-/* ---------- CTA / フッター ---------- */
 .cta-wrap { background: var(--white); }
 .cta { background: var(--green); }
 .cta { color: var(--white); padding: 128px 0; text-align: center; border-top-left-radius: var(--radius-xl); }
@@ -431,7 +409,6 @@ ul, ol { list-style: none; }
 .footer__row { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
 .footer__inner { min-width: 0; }
 
-/* ページ先頭へ戻る: 緑の丸ボタン。乗せると濃い緑になり、矢印が上へ */
 .totop { display: inline-flex; align-items: center; gap: 16px; flex: none; color: var(--ink); font-family: var(--en); font-size: 13px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
 .totop__circle {
   display: grid;
@@ -452,7 +429,6 @@ ul, ol { list-style: none; }
 
 .sticky-wa { display: none; }
 
-/* ---------- スクロール出現（Kagu Rig LP と同じ） ---------- */
 .reveal { opacity: 0; transform: translateY(32px); transition: opacity 1.1s var(--ease), transform 1.1s var(--ease); }
 .reveal.is-on { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -462,12 +438,10 @@ ul, ol { list-style: none; }
   html { scroll-behavior: auto; }
 }
 
-/* 背の低い画面（横長のノートPC・横向きスマホ） */
 @media (max-height: 680px) {
   .hero__eyebrow, .hero__note { display: none; }
 }
 
-/* ---------- スマホ ---------- */
 @media (max-width: 860px) {
   :root { --radius-xl: 40px; }
   .sp { display: inline; }
@@ -506,7 +480,6 @@ ul, ol { list-style: none; }
   .prep { grid-template-columns: 1fr; gap: 40px; }
   .notice { padding: 32px 24px; }
   .cta { padding: 96px 0; }
-  /* スマホでは会社概要のすぐ下（フッターの一番上）に中央寄せで置く */
   .footer__row { flex-direction: column; align-items: stretch; gap: 40px; }
   .totop { order: -1; align-self: center; flex-direction: column-reverse; gap: 10px; }
   .sticky-wa {
@@ -530,19 +503,16 @@ ul, ol { list-style: none; }
   .sticky-wa.is-on { opacity: 1; pointer-events: auto; }
 }
 
-/* 英語版: 日本語向けの字間を戻し、見出しは自然に折り返す */
 body { letter-spacing: 0; }
 h1, h2, h3, .hero__promise { letter-spacing: -.005em; text-wrap: balance; word-break: normal; }
 .hero__title { max-width: 15em; line-height: 1.2; }
 .hero__promise { max-width: 26em; line-height: 1.5; }
 .heading h2 { max-width: 18em; line-height: 1.3; }
 
-/* インドネシア語版: 会社概要の項目名が長いので列を広げる */
 .company__table div { grid-template-columns: 170px 1fr; }
 .company__table { margin-left: 70px; }
 @media (max-width: 860px) { .company__table div { grid-template-columns: 1fr; } .company__table { margin-left: 0; } }
 
-/* インドネシア語版: 口語の大見出しは問いかけ2つで2行に */
 .id-title-fix {}
 .hero__title { max-width: 22em; font-size: clamp(24px, min(3vw, 4.6vh), 40px); }
 @media (max-width: 860px) { .hero__title br.pc { display: none; } }
@@ -550,7 +520,6 @@ h1, h2, h3, .hero__promise { letter-spacing: -.005em; text-wrap: balance; word-b
 .hero__lead, .hero__promise { max-width: 640px; }
 @media (max-width: 860px) { .hero__body { width: calc(100% - 40px); } }
 
-/* ---------- 健診: コース ---------- */
 .courses { border-top: 1px solid var(--line); }
 .course { display: grid; grid-template-columns: 200px 1fr; gap: 48px; padding: 48px 0; border-bottom: 1px solid var(--line); }
 .course__time { display: grid; align-content: start; gap: 6px; }
@@ -570,7 +539,6 @@ h1, h2, h3, .hero__promise { letter-spacing: -.005em; text-wrap: balance; word-b
 .price__num { font-size: clamp(26px, 3vw, 36px); font-weight: 700; color: var(--ink); letter-spacing: .04em; white-space: nowrap; }
 .price__note { font-size: 14px; color: var(--muted); line-height: 1.9; }
 
-/* ---------- 健診: 受診当日のイメージ ---------- */
 .day { display: grid; grid-template-columns: 1fr 1.25fr; gap: 96px; align-items: start; }
 .day__intro { line-height: 2.1; }
 .schedule { border-top: 1px solid #d8ddd8; }
@@ -590,13 +558,11 @@ h1, h2, h3, .hero__promise { letter-spacing: -.005em; text-wrap: balance; word-b
   .schedule li { grid-template-columns: 64px 1fr; gap: 16px; }
 }
 
-/* 全コース共通の帯 */
 .allcourse { display: flex; align-items: baseline; gap: 24px; margin: 0 0 56px; padding: 24px 32px; border-radius: 16px; background: #eef7ef; }
 .allcourse__label { flex: none; font-size: 13px; font-weight: 700; color: var(--green-deep); letter-spacing: .08em; }
 .allcourse__text strong { color: var(--ink); margin-right: .4em; }
 @media (max-width: 860px) { .allcourse { flex-direction: column; gap: 6px; padding: 20px 22px; margin-bottom: 40px; } }
 
-/* 英語・インドネシア語: 期間の語が長いので小さく、費用は金額の下に注記を置く */
 .course__dur { font-size: clamp(22px, 2.2vw, 28px); }
 .price { grid-template-columns: 200px 1fr; }
 .price__note { grid-column: 2; }

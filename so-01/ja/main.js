@@ -1,15 +1,9 @@
-// yolidoli SO LP 試作 — ヘッダー切り替え / スクロール出現 / WhatsApp リンク
-// 挙動は Kagu Rig LP（~/Developer/kagurig-lp/js/main.js）から ④⑤⑥ だけを移植
 
 (() => {
-  // インドネシア（+62）の人は Peach（完全 API）経由だとこちらから返信できないため、別の番号に送る。
-  // 間違えたときの痛さが非対称（インドネシアの人を Peach に送ると返信不能、逆は手で返せる）なので、
-  // 手がかりのどれか1つでもインドネシアを示したらインドネシア用に送る。（2026-10-15）
-  const WA_NUMBER_ID = '819043072193'; // インドネシア向け（yolidoli ID、WhatsApp Business アプリ）
-  const WA_NUMBER_OTHER = '818019369819'; // それ以外（Peach につながっている番号）
+  const WA_NUMBER_ID = '819043072193';
+  const WA_NUMBER_OTHER = '818019369819';
   const WA_TEXT = 'こんにちは。日本でのセカンドオピニオン・治療について相談したいです。[Ref: JA-TREATMENT]';
   const ID_TIMEZONES = ['Asia/Jakarta', 'Asia/Pontianak', 'Asia/Makassar', 'Asia/Jayapura'];
-  // 判定の経路は Ref の末尾に付ける: IDAD = 広告 URL の ?r=id、IDTZ = 端末のタイムゾーン、IDLG = 端末の言語
   const detectIndonesia = ({ search, timeZone, languages }) => {
     if (new URLSearchParams(search).get('r') === 'id') return 'IDAD';
     if (ID_TIMEZONES.includes(timeZone)) return 'IDTZ';
@@ -32,7 +26,6 @@
     a.target = '_blank';
     a.rel = 'noopener';
   });
-  // 言語を切り替えても広告 URL の ?r=id を引き継ぐ
   if (location.search) {
     document.querySelectorAll('.lang a[href]').forEach((a) => {
       const href = a.getAttribute('href');
@@ -45,7 +38,6 @@
   const sticky = document.querySelector('.sticky-wa');
   const viewH = () => document.documentElement.clientHeight || window.innerHeight;
 
-  // 写真の上では透明ヘッダー＋白ロゴ、本文の白地に入ったら地色付き＋黒ロゴ
   const onScroll = () => {
     const y = window.scrollY;
     header.classList.toggle('is-solid', y > viewH() * 0.85);
@@ -55,7 +47,6 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  // 画面に入ったセクションを下からふわっと出す
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
@@ -73,7 +64,6 @@
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ご利用の流れ: スクロールに合わせて縦の線が伸び、通過した段階の丸が緑になる
   const steps = document.getElementById('steps');
   if (steps) {
     const items = [...steps.querySelectorAll('li')];
@@ -89,7 +79,6 @@
     update();
   }
 
-  // よくある質問: 開閉で高さを滑らかに変える
   document.querySelectorAll('.faq details').forEach((d) => {
     const summary = d.querySelector('summary');
     const panel = d.querySelector('.faq__panel');
@@ -108,7 +97,6 @@
     });
   });
 
-  // ページ先頭へ戻る（Page top ボタンと左上のロゴ。ファーストビューは固定表示なので、アンカーではなくスクロールで戻す）
   document.querySelectorAll('.totop, .header__logo').forEach((a) => {
     a.addEventListener('click', (e) => {
       e.preventDefault();
